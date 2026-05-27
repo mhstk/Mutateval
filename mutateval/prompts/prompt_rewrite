@@ -1,0 +1,21 @@
+You are given a Python function and its corresponding test cases. Rewrite the function using a different implementation that performs the same functionality.
+
+- Keep the docstring unchanged.
+- Ensure the transformed code passes all test cases.
+- Do not change the function name or signature.
+
+### Description
+{description}
+
+
+### Original Code
+```python
+{original_code}
+```
+
+### Test Cases
+```python
+{test_code}
+```
+
+### Transformed Code

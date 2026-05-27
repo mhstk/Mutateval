@@ -1,0 +1,50 @@
+# ──────────────────────────────────────────────────────────────
+#  HumanEval Benchmark — Configuration
+#  Edit this file, then run:  python run_benchmark.py
+# ──────────────────────────────────────────────────────────────
+
+# ── Model ──────────────────────────────────────────────────────
+# HuggingFace model ID  OR  absolute path to a local model folder
+model: "codellama/CodeLlama-7b-Instruct-hf"
+
+# LoRA adapter — set to path of adapter folder, or leave empty ("") if not using one
+lora_adapter: ""
+
+# ── Generation ─────────────────────────────────────────────────
+# Number of code samples to generate per problem
+k: 10
+
+# Maximum number of new tokens per sample
+max_new_tokens: 512
+
+# Batch size — reduce if you run out of GPU memory
+batch_size: 4
+
+# ── Prompt ─────────────────────────────────────────────────────
+# Which prompt template to use (files are in src/prompts/)
+#   prompt_rewrite  →  asks model to rewrite function with a different implementation
+#                      (recommended for fine-tuned / instruction-tuned models)
+#   prompt_instruct →  same goal, more explicit instruction format
+#   prompt_minimal  →  minimal prompt, just the problem description
+prompt: "prompt_rewrite"
+
+# ── Grid Search ────────────────────────────────────────────────
+# Set grid_search: true  to sweep temperature × top_p and find the best combo.
+# Set grid_search: false to run once with the fixed values below.
+grid_search: false
+
+# Grid values used when grid_search: true
+temperatures: [0.4, 0.6, 0.8, 1.0]
+top_p_values: [0.8, 0.9, 0.95]
+
+# Fixed values used when grid_search: false
+temperature: 0.8
+top_p: 0.95
+
+# ── Dataset ────────────────────────────────────────────────────
+# Path to the HumanEval dataset JSON (relative to this config file)
+dataset: "humaneval.json"
+
+# Limit evaluation to the first N problems (null = all 164)
+# Useful for a quick smoke-test before running the full benchmark
+limit: null
